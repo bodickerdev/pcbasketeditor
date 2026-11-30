@@ -53,6 +53,7 @@ N_ROUNDS = 34
 GAMES_PER_ROUND = N_ACB // 2
 MAX_LOSSES_IRON = 4     # «Mano de hierro»: menos de 5 derrotas
 CORUNA = 8          # Leyma Coruña (equipo 8 del DBC)
+NBA_STARS = 50      # ESTRELLAS NBA: sus fichajes llevan 50 como equipo de origen
 
 TITLES_OFS = 0x280
 TITLES_DEFAULT = bytes([0x03, 0x01, 0x0C, 0x00])   # los de 1996: aún no hay campeón
@@ -67,7 +68,10 @@ EURO_END_MARK = 0x28        # último byte del archivo
 NO_TEAM = 0xFF
 
 SNIPER_THREES = 10          # «Francotirador»: triples de tu equipo en un partido jugado
-MAX_THREES_STEP = 3         # más subida que esto entre dos lecturas = datos raros
+SHOOTER_THREES = 20         # «Raza Blanca Tirador»: lo mismo, pero 20
+BLOCKS_KING = 10            # «El rey de las chapas»: tapones de tu equipo en un partido jugado
+MAX_STAT_STEP = 3           # más subida que esto entre dos lecturas = datos raros
+LIVE_THREES, LIVE_BLOCKS = 1, 2   # posiciones en cada ficha de LiveMatch.sides
 
 PROGRESS_FILE = "LOGROS.JSON"
 
@@ -259,32 +263,40 @@ class LiveMatch:
     """Partido que se está jugando en la cancha (leído de la memoria del juego)."""
     teams: tuple            # (local, visitante), índices del DBC
     score: tuple            # (local, visitante)
-    sides: List[List[tuple]]   # por lado, los 5 en pista: (nombre, triples anotados)
+    sides: List[List[tuple]]   # por lado, los 5 en pista: (nombre, triples, tapones)
 
 
-class ThreesCounter:
-    """Triples de cada equipo en el partido jugado que se está viendo.
+class StatCounter:
+    """Una cifra (triples, tapones...) de cada equipo en el partido jugado que
+    se está viendo.
 
     Las fichas de la memoria son las de los 5 jugadores en pista, y las cifras
     del que se sienta desaparecen. Por eso se suma cada subida del contador
-    de una ficha mientras siga el mismo jugador; en los cambios no se suma nada."""
+    de una ficha mientras siga el mismo jugador; en los cambios no se suma nada.
+    Si la cifra no se puede leer (None), el total se queda en 0."""
 
-    def __init__(self):
+    def __init__(self, field: int):
+        self.field = field
         self.match: Optional[LiveMatch] = None
-        self.threes = [0, 0]
+        self.totals = [0, 0]
+
+    def _value(self, slot: tuple) -> int:
+        v = slot[self.field] if len(slot) > self.field else None
+        return v or 0
 
     def update(self, m: LiveMatch) -> tuple:
         prev = self.match
         if prev is None or prev.teams != m.teams or sum(m.score) < sum(prev.score):
             # partido nuevo: lo que ya hubiera en las fichas también cuenta
-            self.threes = [sum(t for _, t in side) for side in m.sides]
+            self.totals = [sum(self._value(p) for p in side) for side in m.sides]
         else:
             for s in range(2):
-                for (name0, t0), (name1, t1) in zip(prev.sides[s], m.sides[s]):
-                    if name0 == name1 and 0 < t1 - t0 <= MAX_THREES_STEP:
-                        self.threes[s] += t1 - t0
+                for a, b in zip(prev.sides[s], m.sides[s]):
+                    step = self._value(b) - self._value(a)
+                    if a[0] == b[0] and 0 < step <= MAX_STAT_STEP:
+                        self.totals[s] += step
         self.match = m
-        return tuple(self.threes)
+        return tuple(self.totals)
 
 
 # --------------------------------------------------------------------------
@@ -297,10 +309,15 @@ class Achievement:
     description: str
     check: Optional[Callable[[LeagueSave], bool]] = None   # None = aún no se detecta
     live_match: bool = False    # se detecta en directo durante un partido jugado
+    pending: bool = False       # aún no se puede detectar (se muestra «en preparación»)
 
 
 def _signed_someone(s: LeagueSave) -> bool:
     return any(orig != t.index for t in s.human_teams() for orig, _ in t.roster)
+
+
+def _signed_nba_star(s: LeagueSave) -> bool:
+    return any(orig == NBA_STARS for t in s.human_teams() for orig, _ in t.roster)
 
 
 def _sold_someone(s: LeagueSave) -> bool:
@@ -345,6 +362,8 @@ ACHIEVEMENTS: List[Achievement] = [
                 "Gana tu primer partido de liga.", _won_a_game),
     Achievement("fichaje", "Nuevo jugón en el equipo",
                 "Haz un fichaje.", _signed_someone),
+    Achievement("sueno_americano", "El sueño americano",
+                "Ficha a un jugador de ESTRELLAS NBA.", _signed_nba_star),
     Achievement("venta", "Hasta la vista baby",
                 "Vende un jugador.", _sold_someone),
     Achievement("playoffs", "Entre los elegidos",
@@ -369,6 +388,12 @@ ACHIEVEMENTS: List[Achievement] = [
                 "Termina la liga regular con menos de 5 derrotas.", _iron_hand),
     Achievement("francotirador", "Francotirador",
                 f"Mete {SNIPER_THREES} triples con tu equipo en un partido jugado "
+                "en el simulador (amistoso o de liga).", live_match=True),
+    Achievement("raza_blanca_tirador", "Raza Blanca Tirador",
+                f"Mete {SHOOTER_THREES} triples con tu equipo en un partido jugado "
+                "en el simulador (amistoso o de liga).", live_match=True),
+    Achievement("rey_chapas", "El rey de las chapas",
+                f"Pon {BLOCKS_KING} tapones con tu equipo en un partido jugado "
                 "en el simulador (amistoso o de liga).", live_match=True),
 ]
 BY_ID: Dict[str, Achievement] = {a.id: a for a in ACHIEVEMENTS}
@@ -441,7 +466,8 @@ class Watcher:
         self.progress = Progress(game_dir)
         self.live_key = None            # liga que se está leyendo de la memoria
         self.live_baseline: Set[str] = set()
-        self.threes = ThreesCounter()
+        self.threes = StatCounter(LIVE_THREES)
+        self.blocks = StatCounter(LIVE_BLOCKS)
 
     def saves(self) -> List[str]:
         return sorted(glob.glob(os.path.join(self.game_dir, "SAVE*", "LIGAS*.DAT")))
@@ -495,10 +521,14 @@ class Watcher:
         fichas y en el marcador). Por eso cuentan los dos lados."""
         if match is None:
             return []
-        threes = self.threes.update(match)
-        if max(threes) >= SNIPER_THREES:
-            new = self.progress.unlock(["francotirador"])
-            if new:
-                self.progress.save()
-            return new
-        return []
+        threes = max(self.threes.update(match))
+        blocks = max(self.blocks.update(match))
+        ids = [i for i, v, n in (("francotirador", threes, SNIPER_THREES),
+                                 ("raza_blanca_tirador", threes, SHOOTER_THREES),
+                                 ("rey_chapas", blocks, BLOCKS_KING)) if v >= n]
+        if not ids:
+            return []
+        new = self.progress.unlock(ids)
+        if new:
+            self.progress.save()
+        return new

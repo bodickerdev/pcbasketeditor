@@ -4,6 +4,7 @@ Interfaz de los logros: aviso emergente («SUPERADO») y ventana de consulta.
 from __future__ import annotations
 
 import datetime
+import os
 import sys
 import time
 import tkinter as tk
@@ -26,6 +27,33 @@ FG = "#ffffff"
 GOLD = "#f2b632"
 MUTED = "#8a94a6"
 ORANGE = "#e8792b"
+
+
+def _sound_path() -> str | None:
+    """success.mp3: junto al .py (sonidos/) o empaquetado dentro del .exe."""
+    bases = [os.path.dirname(os.path.abspath(__file__))]
+    if hasattr(sys, "_MEIPASS"):
+        bases.insert(0, sys._MEIPASS)
+    for b in bases:
+        f = os.path.join(b, "sonidos", "success.mp3")
+        if os.path.exists(f):
+            return f
+    return None
+
+
+def play_success():
+    """Suena success.mp3 sin bloquear (MCI de Windows, que lee MP3)."""
+    f = _sound_path()
+    if not f or sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        mci = ctypes.windll.winmm.mciSendStringW
+        mci("close logro_snd", None, 0, None)
+        if mci(f'open "{f}" type mpegvideo alias logro_snd', None, 0, None) == 0:
+            mci("play logro_snd", None, 0, None)
+    except Exception:  # noqa: BLE001 - el sonido es un extra
+        pass
 
 
 def draw_ball(cv: tk.Canvas, x: int, y: int, size: int, active: bool = True):
@@ -127,6 +155,7 @@ class Toasts:
         _no_activate(w)
         self.current = w
         self._keep_on_top(w)
+        play_success()
         w.after(TOAST_MS, lambda: self._close(w))
 
     def _keep_on_top(self, w):
@@ -342,7 +371,7 @@ class AchievementsWindow(tk.Toplevel):
                  anchor="w").pack(fill="x")
         if when:
             status, color = f"SUPERADO\n{_fmt_date(when)}", "#b07d00"
-        elif a.check is None and not a.live_match:
+        elif a.pending or (a.check is None and not a.live_match):
             status, color = "Pendiente\n(aún en preparación)", "#9a9a9a"
         else:
             status, color = "Pendiente", "#6b6b6b"

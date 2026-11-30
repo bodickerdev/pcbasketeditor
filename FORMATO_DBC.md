@@ -269,6 +269,6 @@ Mientras se juega un partido en la cancha (amistoso o de liga), sus datos están
 | `+0x18C8` | Fichas de los 5 jugadores en pista del primer equipo, de 199 bytes. El nombre ocupa 16 caracteres |
 | `+0x18C8 + 1001` | Fichas de los 5 en pista del segundo equipo |
 
-Dentro de cada ficha, contando desde el nombre: −5 T2 anotados, −4 T3 anotados, +29 T2 intentados y +30 T3 intentados. En un cambio, la ficha del que entra ocupa el hueco del que sale y las cifras de este desaparecen (no se encontraron en otra parte de la memoria). En algunas pantallas la zona queda tapada con otros datos y la firma no está.
+Dentro de cada ficha, contando desde el nombre: −5 T2 anotados, −4 T3 anotados, +29 T2 intentados, +30 T3 intentados y +40 tapones. En un cambio, la ficha del que entra ocupa el hueco del que sale y las cifras de este desaparecen (no se encontraron en otra parte de la memoria). En algunas pantallas la zona queda tapada con otros datos y la firma no está.
 
-El logro «Francotirador» suma en directo cada subida del contador de triples de una ficha mientras el jugador siga en pista (`logros.ThreesCounter`).
+Los logros «Francotirador» y «El rey de las chapas» suman en directo cada subida del contador (triples o tapones) de una ficha mientras el jugador siga en pista (`logros.StatCounter`).

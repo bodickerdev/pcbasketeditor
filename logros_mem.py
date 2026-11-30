@@ -71,6 +71,7 @@ SLOT_SIZE = 199
 SIDE_SIZE = 5 * SLOT_SIZE + 6
 SLOT_NAME_LEN = 16
 SLOT_T3_MADE = -4
+SLOT_BLOCKS = 40        # tapones dentro de la ficha, contando desde el nombre
 MATCH_READ = MATCH_SLOTS + 2 * SIDE_SIZE
 
 
@@ -338,7 +339,8 @@ def parse_match(d: bytes) -> Optional[logros.LiveMatch]:
             raw = d[n:n + SLOT_NAME_LEN]
             if not raw[:1].isalpha() or any(c < 0x20 for c in raw):
                 return None
-            slots.append((raw.decode("cp850").strip(), d[n + SLOT_T3_MADE]))
+            blocks = d[n + SLOT_BLOCKS] if SLOT_BLOCKS is not None else None
+            slots.append((raw.decode("cp850").strip(), d[n + SLOT_T3_MADE], blocks))
         sides.append(slots)
     return logros.LiveMatch(teams, score, sides)
 

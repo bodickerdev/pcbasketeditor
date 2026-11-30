@@ -128,6 +128,9 @@ El botón **🏆 Logros** abre la lista de logros del modo mánager, con los sup
 - Algunos logros aparecen como *aún en preparación*: todavía no se pueden detectar y llegarán en próximas versiones.
 
 - **Francotirador** se consigue jugando tú el partido en la cancha (amistoso o de liga), no simulándolo: mete 10 triples en un partido. Solo se detecta en directo con RetroArch y DOSBox Pure. De momento cuentan los triples de cualquiera de los dos equipos.
+- **Raza Blanca Tirador** funciona igual que Francotirador, pero pide 20 triples en un partido.
+- **El sueño americano** se consigue al fichar a un jugador del equipo ESTRELLAS NBA.
+- **El rey de las chapas** funciona igual que Francotirador, pero pide 10 tapones de tu equipo en un partido que juegues tú.
 
 **Avisos dentro de RetroArch.** A pantalla completa, RetroArch puede tapar el aviso del editor (pasa con tarjetas NVIDIA y el controlador de vídeo `glcore`). Por eso el editor también le pide a RetroArch que muestre el logro dentro del juego, con sus propios avisos. Para ello hay que activar los *comandos de red* de RetroArch. El editor se ofrece a hacerlo una sola vez, cuando RetroArch está cerrado, después de haberlo visto abierto alguna vez. Cambia dos líneas de `retroarch.cfg` y guarda antes una copia como `retroarch.cfg.antes_logros`.
 
