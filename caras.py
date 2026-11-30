@@ -36,6 +36,19 @@ SMALL_PALETTE = [(0, 0, 0), (252, 208, 156), (212, 120, 96), (155, 43, 0), (255,
                  (255, 255, 255)]
 SMALL_USE = [0, 1, 2, 3, 4, 8, 11, 12, 13, 14, 15]   # los que usan las caras originales
 
+# Colores de la paleta del partido que usan los retratos de 1996 (CARAS.BIN original,
+# los que aparecen en caras de al menos 3 equipos: tonos de piel, pelo, grises; no los de
+# las equipaciones). Fijos para que importar fotos funcione aunque no quede ninguna foto.
+PORTRAIT_COLORS = (
+    2, 5, 6, 11, 13, 15, 16, 18, 21, 25, 26, 32, 33, 36, 39, 40, 43, 45, 46, 53, 58, 63,
+    67, 68, 73, 74, 76, 79, 80, 81, 82, 83, 84, 106, 107, 108, 109, 110, 111, 112, 113,
+    114, 115, 116, 117, 122, 127, 128, 130, 131, 132, 135, 137, 142, 143, 144, 145, 146,
+    147, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 171, 172, 173,
+    174, 175, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 188, 189, 190, 191, 193,
+    194, 201, 202, 203, 204, 205, 206, 208, 209, 215, 216, 217, 218, 219, 220, 221, 222,
+    223, 224, 230, 231, 233, 234, 245, 249, 250, 251, 253, 254,
+)
+
 
 def small_from_image(im: "Image.Image", brightness=1.3, contrast=1.2) -> bytes:
     """Reduce una cara (RGB, ya recortada y cuadrada) a 24x24 con los colores de las caras
@@ -148,7 +161,14 @@ class Faces:
 
     def _safe_colors(self) -> List[int]:
         """Colores que aparecen en retratos de al menos 3 equipos distintos:
-        son colores fijos de la paleta (no los de las equipaciones)."""
+        son colores fijos de la paleta (no los de las equipaciones).
+        Se usa siempre la lista sacada del CARAS.BIN de 1996: si se calculara del archivo
+        actual, con las fotos borradas (versión pública) solo quedaría el negro y toda
+        imagen importada saldría negra."""
+        return list(PORTRAIT_COLORS)
+
+    def _safe_colors_from_file(self) -> List[int]:
+        """Cálculo original (con él se obtuvo PORTRAIT_COLORS desde CARAS.BIN.BAK)."""
         teams_using = {}
         for i in range(LOGO_BASE):
             px = self.faces[i][2]

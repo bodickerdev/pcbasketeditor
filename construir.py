@@ -78,6 +78,11 @@ def public_patch():
 def main():
     os.chdir(HERE)
     os.makedirs(os.path.dirname(PATCH), exist_ok=True)
+    if PRIVATE and "--sin-parche" not in sys.argv:
+        faces = caras.Faces(os.path.join(GAME, "CARAS.BIN"), os.path.join(GAME, "CAMPO800.BIN"))
+        if not any(faces.state(i) == "foto" for i in range(caras.LOGO_BASE)):
+            sys.exit("La carpeta del juego no tiene ninguna foto de jugador: la versión privada "
+                     "saldría sin fotos y se perdería la buena. No se construye.")
     if "--sin-parche" not in sys.argv:
         m = parche.create(GAME, PATCH) if PRIVATE else public_patch()
         print(f"Parche {'CON FOTOS (privado)' if PRIVATE else 'público, sin fotos'}: "
