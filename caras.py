@@ -85,6 +85,35 @@ def sync_small_faces(db, faces: "Faces", dgf, original_caras: Optional[bytes]) -
     return n
 
 
+def blank_player_photos(game: str, palette_path: Optional[str] = None) -> Tuple[int, int]:
+    """Pone en negro (sin foto) los retratos de TODOS los jugadores de la carpeta GAME:
+    los del partido (CARAS.BIN, 0..215) y las caras pequeñas de la pantalla previa
+    (BASKET96.DGF). Los escudos (216+) y los huecos libres no se tocan.
+    Se usa para la versión pública, sin derechos de imagen. Devuelve (retratos, caras)."""
+    from dbc import Database
+    from dgf import DGF
+    palette_path = palette_path or os.path.join(game, "CAMPO800.BIN")
+    faces = Faces(os.path.join(game, "CARAS.BIN"), palette_path)
+    n = 0
+    for i in range(LOGO_BASE):
+        if faces.state(i) == "foto":
+            faces.clear(i)
+            n += 1
+    faces.save()
+    db = Database.load(os.path.join(game, "BASKET96.DBC"))
+    dgf = DGF(os.path.join(game, "BASKET96.DGF"))
+    m = 0
+    black = bytes(SMALL_W * SMALL_H)
+    for t in db.teams:          # todos: ACB, europeos y All-Star
+        for p in t.players:
+            g = p.gfx[1] if len(p.gfx) > 1 else 1
+            if g > 1 and dgf.header(g)[:3] == (SMALL_W, SMALL_H, 4) and dgf.decode(g)[2] != black:
+                dgf.encode(g, black)
+                m += 1
+    dgf.save()
+    return n, m
+
+
 class Faces:
     def __init__(self, path: str, palette_path: str):
         self.path = path

@@ -61,7 +61,10 @@ def default_patch() -> str | None:
     """Parche junto al .exe/.py; si no, el que va empaquetado dentro del .exe."""
     here = (os.path.dirname(sys.executable) if getattr(sys, "frozen", False)
             else os.path.dirname(os.path.abspath(__file__)))
-    candidates = [os.path.join(here, PATCH_NAME), os.path.join(here, "parche", PATCH_NAME)]
+    # parche/privado/ = versión con fotos (solo en el PC del autor, no se publica): tiene
+    # prioridad para que el editor no le ofrezca cambiar su juego por la versión sin fotos
+    candidates = [os.path.join(here, PATCH_NAME), os.path.join(here, "parche", "privado", PATCH_NAME),
+                  os.path.join(here, "parche", PATCH_NAME)]
     if hasattr(sys, "_MEIPASS"):
         candidates.append(os.path.join(sys._MEIPASS, PATCH_NAME))
     return next((c for c in candidates if os.path.exists(c)), None)

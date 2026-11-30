@@ -27,3 +27,6 @@ plantillas/datos/**/*.webp
 plantillas/datos/**/*.jpg
 plantillas/datos/**/img/
 plantillas/cfg_antes_valoraciones/
+
+# Versión privada CON fotos (construir.py --con-fotos): nunca se publica
+parche/privado/
