@@ -119,18 +119,36 @@ Los calcetines y las zapatillas no se pueden cambiar. La vista previa es aproxim
 
 ## Logros
 
-El botón **🏆 Logros** abre la lista de logros del modo mánager, con los superados (y su fecha) y los pendientes. Cuando consigues uno, sale un aviso arriba a la izquierda de la pantalla con el nombre del logro y la palabra **SUPERADO**.
+El botón **🏆 Logros** abre la lista de logros del modo mánager, con los superados (y su fecha) y los pendientes. Cuando consigues uno, sale un aviso arriba a la izquierda de la pantalla con el nombre del logro y la palabra **SUPERADO**, y suena un aviso.
 
 - **Cuándo se comprueban:** mientras el editor está abierto (puede estar minimizado). Si juegas con **RetroArch y DOSBox Pure**, el editor lee la liga en directo y los logros saltan al momento, sin guardar. Si no, se comprueban cada vez que pulsas «Grabar liga» en el juego.
 - **Solo cuenta lo que haces mientras juegas:** cargar una liga antigua no desbloquea nada por lo que ya se hizo en ella.
 - **Reiniciar logros** los borra todos y vuelve a empezar.
 - **Dónde se guarda el progreso:** en `LOGROS.JSON`, en la carpeta del juego.
-- Algunos logros aparecen como *aún en preparación*: todavía no se pueden detectar y llegarán en próximas versiones.
+### Lista de logros (16)
 
-- **Francotirador** se consigue jugando tú el partido en la cancha (amistoso o de liga), no simulándolo: mete 10 triples en un partido. Solo se detecta en directo con RetroArch y DOSBox Pure. De momento cuentan los triples de cualquiera de los dos equipos.
-- **Raza Blanca Tirador** funciona igual que Francotirador, pero pide 20 triples en un partido.
-- **El sueño americano** se consigue al fichar a un jugador del equipo ESTRELLAS NBA.
-- **El rey de las chapas** funciona igual que Francotirador, pero pide 10 tapones de tu equipo en un partido que juegues tú.
+| Logro | Cómo se consigue |
+|---|---|
+| La suerte del rookie | Gana tu primer partido de liga. |
+| Nuevo jugón en el equipo | Haz un fichaje. |
+| El sueño americano | Ficha a un jugador del equipo ESTRELLAS NBA. |
+| Hasta la vista baby | Vende un jugador. |
+| Entre los elegidos | Clasifícate para los playoffs. |
+| Gigante del baloncesto | Gana la liga. |
+| A hombros de gigantes | Gana la Copa de Europa. |
+| Jugón | Ten al máximo anotador de la liga al final de la temporada. |
+| Pincho de merluza | Ten al jugador con más tapones de la liga al final de la temporada. |
+| El techo de España | Ten al máximo reboteador de la liga ACB al final de la temporada. |
+| Matagigantes | Gana la liga con Leyma Coruña. |
+| Matagigantes Universal | Gana la Copa de Europa con Leyma Coruña. |
+| Mano de hierro | Termina la liga regular con menos de 5 derrotas. |
+| Francotirador | Mete 10 triples en un partido que juegues tú en la cancha. |
+| Raza Blanca Tirador | Mete 20 triples en un partido que juegues tú en la cancha. |
+| El rey de las chapas | Pon 10 tapones con tu equipo en un partido que juegues tú en la cancha. |
+
+Los máximos anotador, taponador y reboteador se cuentan por totales de la temporada, no por medias.
+
+**Francotirador, Raza Blanca Tirador y El rey de las chapas** solo cuentan si juegas tú el partido (amistoso o de liga), no si lo simulas. Por eso solo se detectan en directo, con RetroArch y DOSBox Pure. En los amistosos cuentan los triples y tapones de los dos equipos.
 
 **Avisos dentro de RetroArch.** A pantalla completa, RetroArch puede tapar el aviso del editor (pasa con tarjetas NVIDIA y el controlador de vídeo `glcore`). Por eso el editor también le pide a RetroArch que muestre el logro dentro del juego, con sus propios avisos. Para ello hay que activar los *comandos de red* de RetroArch. El editor se ofrece a hacerlo una sola vez, cuando RetroArch está cerrado, después de haberlo visto abierto alguna vez. Cambia dos líneas de `retroarch.cfg` y guarda antes una copia como `retroarch.cfg.antes_logros`.
 

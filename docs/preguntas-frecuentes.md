@@ -26,6 +26,12 @@ Por la misma razón: algunos equipos tenían 9 o 10 jugadores en 1996, así que 
 ### ¿Por qué un equipo de 12 jugadores empieza la liga con 11?
 El modo mánager empieza la liga con 11 jugadores por equipo para dejar un hueco libre para fichar; también lo hacía con los datos de 1996. El que se queda fuera es el 12.º de la plantilla, así que la actualización coloca ahí al suplente más flojo.
 
+### ¿Por qué los jugadores no tienen foto?
+Por respeto a los derechos de imagen, la actualización no incluye fotografías de los jugadores y sus retratos salen en negro. Puedes poner los tuyos desde la ficha del jugador, en la pestaña **Retrato** (ver la [guía del editor](guia-del-editor.md#retrato)).
+
+### ¿Qué logros hay y cómo se consiguen?
+Hay 16. La lista completa está en la [guía del editor](guia-del-editor.md#lista-de-logros-16). Los de triples y tapones en un partido solo cuentan si juegas tú el partido con RetroArch y DOSBox Pure.
+
 ### El aviso de los logros no sale encima del juego
 Pasa con RetroArch a pantalla completa en tarjetas NVIDIA. El editor se ofrece a activar los *comandos de red* de RetroArch para que sea RetroArch quien muestre el logro dentro del juego. Los detalles están en la [guía del editor](guia-del-editor.md#logros).
 

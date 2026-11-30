@@ -12,7 +12,7 @@ Cada equipo incluye:
 - La plantilla real de acb.com, con dorsales, posiciones, altura, peso, fecha y lugar de nacimiento, y procedencia.
 - Las estadísticas de la temporada en curso y la trayectoria anterior.
 - Valoraciones calculadas a partir del historial real (ver más abajo).
-- Retratos del marcador hechos con las fotos oficiales.
+- Retratos del marcador en negro: por respeto a los derechos de imagen, la actualización no incluye fotografías de los jugadores. Puedes poner las tuyas con el editor.
 - Escudo, nombre en el marcador, colores de la equipación, entrenador, pabellón y datos del club.
 
 ## Europa (32 equipos)
@@ -68,7 +68,7 @@ El proceso completo está en [`plantillas/valoraciones.py`](../plantillas/valora
 
 ## Fuentes
 
-- **Liga Endesa:** acb.com (plantillas, estadísticas, fotos y escudos).
+- **Liga Endesa:** acb.com (plantillas, estadísticas y escudos).
 - **Euroliga y EuroCup:** la API pública de la web oficial de la Euroliga.
 - **NBA:** estadísticas públicas de ESPN.
 

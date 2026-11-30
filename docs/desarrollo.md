@@ -25,6 +25,10 @@ Sin argumentos, el editor busca `BASKET96.DBC` en su propia carpeta y en la carp
 | `dgf.py` | Gráficos de `BASKET96.DGF` (figuras de los menús y caras pequeñas) |
 | `equipaciones.py` | Colores de las equipaciones y choques de color en `MANAGER.DAT` |
 | `parche.py` | Crea y aplica los parches de actualización |
+| `logros.py` | Lista de logros y lectura de las ligas guardadas (`SAVE*/LIGAS*.DAT`) |
+| `logros_mem.py` | Lectura en directo de la memoria de RetroArch (liga y partido en curso) |
+| `logros_ui.py` | Ventana de logros, avisos y sonido (`sonidos/`) |
+| `retroarch_cmd.py` | Avisos dentro de RetroArch por sus comandos de red |
 | `construir.py` | Genera el `.exe` y el zip para publicar |
 | `FORMATO_DBC.md` | Documentación técnica de los formatos |
 | `plantillas/` | Scripts que descargan y aplican las plantillas reales ([LEEME](../plantillas/LEEME.md)) |
@@ -63,7 +67,9 @@ La aplicación no escribe nada hasta comprobar que todos los archivos encajan y 
    pip install pyinstaller
    python construir.py
    ```
-   El script rehace el parche a partir de los archivos del juego (la carpeta superior), crea `dist/EditorPCBasket.exe` con el parche dentro, y prepara `dist/EditorPCBasket_2026-27.zip` con el `.exe` y un `LEEME.txt`.
+   El script copia los archivos del juego (la carpeta superior) a una carpeta temporal, pone en negro los retratos de **todos** los jugadores (`CARAS.BIN` y las caras pequeñas de `BASKET96.DGF`) y rehace el parche desde esa copia. Después crea `dist/EditorPCBasket.exe` con el parche dentro y prepara `dist/EditorPCBasket_2026-27.zip` con el `.exe` y un `LEEME.txt`. La carpeta del juego no se modifica.
+
+   `python construir.py --con-fotos` genera una versión **privada** con las fotos en `parche/privado/` y `dist/privado/`. Es solo para uso propio: no se sube ni se publica. Al ejecutar el editor desde el código, `parche/privado/` tiene prioridad, así que el editor no ofrece cambiar tu juego por la versión sin fotos.
 3. En GitHub, ve a **Releases → Draft a new release**, crea una etiqueta (por ejemplo `v1.1`) y sube el zip.
 
 Si cambia la temporada, actualiza `PATCH_NAME` en `parche.py`, el nombre del zip en `construir.py` y el texto del botón en `editor.py`.
@@ -72,7 +78,7 @@ Si cambia la temporada, actualiza `PATCH_NAME` en `parche.py`, el nombre del zip
 
 El `.gitignore` excluye:
 - Los archivos del juego, originales o modificados.
-- El parche, que solo va en las releases.
+- El parche, que solo va en las releases, y la versión privada con fotos (`parche/privado/`).
 - Las fotos y escudos descargados.
 
 Los datos en JSON de `plantillas/datos/` sí se suben, para que los scripts se puedan volver a ejecutar. Las imágenes se vuelven a descargar con los scripts `descargar*.py`.

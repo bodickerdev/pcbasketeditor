@@ -2,10 +2,13 @@
 
 Editor de equipos y jugadores para **PC Basket 4.5** (Dinamic, 1996), con una actualización que pone en el juego las plantillas reales de la temporada **2026-27**:
 
-- **Liga Endesa:** los 18 equipos, con sus jugadores, retratos, escudos, equipaciones y nombres en el marcador.
+- **Liga Endesa:** los 18 equipos, con sus jugadores, escudos, equipaciones y nombres en el marcador.
 - **Europa:** los 16 clubes no españoles de la Euroliga y 16 de la EuroCup.
 - **All-Star:** Selección USA contra Selección Europea, con estrellas actuales de la NBA.
 - **Euroliga del modo mánager:** con los participantes reales.
+- **16 logros para el modo mánager:** ganar la liga o la Copa de Europa, fichar a una estrella de la NBA, meter 20 triples en un partido… El editor los detecta mientras juegas y avisa con un sonido, también dentro de RetroArch.
+
+Por respeto a los derechos de imagen, la actualización **no incluye fotografías de los jugadores**: sus retratos salen en negro. Si quieres, puedes poner los tuyos con el editor.
 
 ![El editor mostrando la ficha de un jugador](docs/img/jugador.png)
 
@@ -25,7 +28,7 @@ Los originales se guardan como `.BAK` y el botón **Restaurar copia de seguridad
 | | |
 |---|---|
 | [Instalación](docs/instalacion.md) | Instalar, desinstalar, DOSBox y problemas frecuentes |
-| [Guía del editor](docs/guia-del-editor.md) | Cómo cambiar jugadores, equipos, retratos, escudos y equipaciones |
+| [Guía del editor](docs/guia-del-editor.md) | Cómo cambiar jugadores, equipos, retratos, escudos y equipaciones, y la [lista de logros](docs/guia-del-editor.md#logros) |
 | [Temporada 2026-27](docs/temporada-2026-27.md) | Qué incluye la actualización y cómo se calcularon las valoraciones |
 | [Preguntas frecuentes](docs/preguntas-frecuentes.md) | Dudas habituales |
 | [Desarrollo](docs/desarrollo.md) | Estructura del código, formato del parche y cómo publicar una versión |
@@ -36,7 +39,7 @@ Los originales se guardan como `.BAK` y el botón **Restaurar copia de seguridad
 
 El código del editor y de los scripts se publica con la [licencia MIT](LICENSE).
 
-La licencia **no** cubre el juego, sus archivos ni los datos derivados de él. Tampoco cubre los nombres, escudos, fotografías y demás material de terceros incluido en las plantillas, que pertenecen a sus respectivos dueños.
+La licencia **no** cubre el juego, sus archivos ni los datos derivados de él. Tampoco cubre los nombres, escudos y demás material de terceros incluido en las plantillas, que pertenecen a sus respectivos dueños.
 
 ## Aviso legal
 
